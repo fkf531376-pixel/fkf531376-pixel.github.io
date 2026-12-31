@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZACKS. STUDIO — Video Editing, Thumbnails & Trading Ebook</title>
+<title>ZACKS. STUDIO — Video Editing, YouTube Thumbnails & Trading Ebook</title>
 <meta name="description" content="ZACKS. STUDIO offers premium YouTube thumbnails, Shorts and Reels video editing, poster design, promo videos and the Trading for Beginners in India ebook.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fkf531376-pixel.github.io/zacks-studio/">
@@ -17,62 +17,172 @@
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#070707;--panel:#11100e;--gold:#d4af37;--gold2:#f3d27a;--cream:#f7f0dc;--muted:#b8b0a0;--line:#2b2618}
+:root{--bg:#070707;--panel:#12100c;--gold:#d4af37;--gold2:#f3d27a;--cream:#f7f0dc;--muted:#bdb4a2;--line:#2e2817;--sans:Arial,Helvetica,sans-serif}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 500px at 85% -10%,rgba(212,175,55,.22),transparent 60%),radial-gradient(700px 450px at -10% 30%,rgba(212,175,55,.10),transparent 60%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+body{background:radial-gradient(950px 520px at 88% -10%,rgba(212,175,55,.24),transparent 60%),radial-gradient(720px 460px at -12% 28%,rgba(212,175,55,.10),transparent 60%),var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,7,7,.82);border-bottom:1px solid var(--line)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
-.logo{font-size:1.35rem;letter-spacing:.22em;font-weight:700}.logo span{color:var(--gold)}
-.links{display:flex;gap:26px;font-family:Arial,sans-serif;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.links a:hover{color:var(--gold2)}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171204;font-family:Arial,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;padding:15px 26px;border-radius:999px;box-shadow:0 12px 34px rgba(212,175,55,.28);transition:.25s}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+section{padding:78px 0;scroll-margin-top:118px}
+h2{font-size:clamp(2rem,5vw,3.15rem);font-weight:500;text-align:center;margin-bottom:14px;line-height:1.12}
+h2 em{color:var(--gold2);font-style:italic}
+.lead{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 44px;font-size:1.05rem}
+.eyebrow{font-family:var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:.76rem;margin-bottom:18px;text-align:center}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171204;font-family:var(--sans);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;padding:14px 25px;border-radius:999px;box-shadow:0 12px 34px rgba(212,175,55,.26);transition:.25s;border:1px solid transparent;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none}
-.hero{padding:96px 0 76px;text-align:center}
-.eyebrow{font-family:Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:.78rem;margin-bottom:22px}
-h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:1.02;font-weight:500}
+.btn.ghost{background:transparent;color:var(--gold2);border-color:var(--gold);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:.72rem}
+/* ---- Menu bar 1: top utility bar ---- */
+.topbar{background:#0d0b07;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar a{color:var(--gold2)}
+.topbar .dot{color:var(--gold)}
+/* ---- Menu bar 2: main navigation ---- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,7,7,.88);border-bottom:1px solid var(--line)}
+nav.main{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.logo{font-size:1.32rem;letter-spacing:.22em;font-weight:700;white-space:nowrap}.logo span{color:var(--gold)}
+.menu{display:flex;gap:4px;align-items:center;font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.menu>a,.drop>button{padding:10px 13px;border-radius:999px;color:var(--muted);background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:.2s}
+.menu>a:hover,.drop>button:hover,.menu>a.active{color:#171204;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.drop{position:relative}
+.drop .sub{position:absolute;top:calc(100% + 10px);left:0;min-width:248px;background:#14110a;border:1px solid var(--gold);border-radius:16px;padding:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+.drop:hover .sub,.drop:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.drop .sub a{display:block;padding:11px 14px;border-radius:10px;color:var(--cream);letter-spacing:.06em}
+.drop .sub a small{display:block;color:var(--muted);text-transform:none;letter-spacing:0;font-size:.78rem;margin-top:2px}
+.drop .sub a:hover{background:rgba(212,175,55,.14);color:var(--gold2)}
+.burger{display:none;background:none;border:1px solid var(--gold);border-radius:12px;padding:9px 13px;cursor:pointer}
+.burger i{display:block;width:22px;height:2px;background:var(--gold2);margin:5px 0}
+/* ---- Menu bar 3: mobile drawer ---- */
+.drawer{display:none;border-top:1px solid var(--line);background:rgba(10,9,6,.98);padding:14px 0 22px}
+.drawer.open{display:block}
+.drawer a{display:block;padding:13px 6px;font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;color:var(--cream);border-bottom:1px solid rgba(212,175,55,.12)}
+.drawer a small{color:var(--gold2);letter-spacing:.04em;text-transform:none}
+/* ---- Hero ---- */
+.hero{padding:92px 0 70px;text-align:center}
+.hero .eyebrow{margin-bottom:22px}
+h1{font-size:clamp(2.8rem,8.5vw,5.9rem);line-height:1.02;font-weight:500}
 h1 em{color:var(--gold2);font-style:italic}
-.sub{max-width:680px;margin:26px auto 36px;color:var(--muted);font-size:1.12rem}
+.sub{max-width:700px;margin:26px auto 36px;color:var(--muted);font-size:1.13rem}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:52px}
-.stat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;padding:16px 22px;min-width:150px}
-.stat b{display:block;color:var(--gold2);font-size:1.25rem}.stat small{font-family:Arial,sans-serif;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
-section{padding:72px 0}
-h2{font-size:clamp(2rem,5vw,3.1rem);font-weight:500;text-align:center;margin-bottom:14px}
-.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:linear-gradient(160deg,#171510,#0d0c0a);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.25s}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;padding:16px 22px;min-width:152px}
+.stat b{display:block;color:var(--gold2);font-size:1.28rem}.stat small{font-family:var(--sans);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:.66rem}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(212,175,55,.06);overflow:hidden;padding:14px 0;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--gold2);white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 26s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---- Cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,#181510,#0d0c0a);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.num{font-family:Arial,sans-serif;color:var(--gold);letter-spacing:.25em;font-size:.75rem;margin-bottom:18px}
-.card h3{font-size:1.45rem;font-weight:500;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.98rem;margin-bottom:20px}
-.price{font-size:1.5rem;color:var(--gold2);margin-bottom:22px}.price small{font-size:.8rem;color:var(--muted)}
+.card .num{font-family:var(--sans);color:var(--gold);letter-spacing:.25em;font-size:.74rem;margin-bottom:16px}
+.card h3{font-size:1.45rem;font-weight:500;margin-bottom:10px;line-height:1.25}
+.card p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.card ul{list-style:none;color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.card ul li{padding:5px 0 5px 22px;position:relative}
+.card ul li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.75rem;top:8px}
+.price{font-size:1.55rem;color:var(--gold2);margin:auto 0 20px}.price small{font-size:.8rem;color:var(--muted)}
+.card.featured{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,175,55,.20),#0d0c0a 65%)}
+.badge{display:inline-block;font-family:var(--sans);font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171204;border-radius:999px;padding:5px 12px;margin-bottom:14px;align-self:flex-start}
+/* ---- Menu bar 4: thumbnail style filter ---- */
+.filterbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;font-family:var(--sans)}
+.filterbar button{background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 20px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.filterbar button:hover{border-color:var(--gold);color:var(--gold2)}
+.filterbar button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171204;font-weight:800;border-color:transparent}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px}
+.thumb{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d0c0a;transition:.25s}
+.thumb:hover{transform:translateY(-5px);border-color:var(--gold)}
+.thumb.hide{display:none}
+.art{aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:14px}
+.art .big{font-family:var(--sans);font-weight:900;font-size:clamp(1.7rem,4.6vw,2.35rem);line-height:1.02;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+.art .big span{display:block}
+.art .tag{position:absolute;top:12px;left:12px;font-family:var(--sans);font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 11px}
+.art .prop{position:absolute;bottom:12px;right:12px;font-family:var(--sans);font-size:.68rem;font-weight:800;letter-spacing:.08em;background:#fff;color:#111;border-radius:10px;padding:6px 10px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.a-red{background:radial-gradient(420px 240px at 50% 0%,#5c0d10,#160405);color:#fff}.a-red .big span{color:#ff3b30}
+.a-gold{background:radial-gradient(420px 240px at 50% 0%,#6b5310,#171204);color:#fff}.a-gold .big span{color:var(--gold2)}
+.a-green{background:radial-gradient(420px 240px at 50% 0%,#0d4d2a,#04150b);color:#fff}.a-green .big span{color:#2ee06f}
+.a-blue{background:radial-gradient(420px 240px at 50% 0%,#123a6e,#040b18);color:#fff}.a-blue .big span{color:#4db2ff}
+.a-purple{background:radial-gradient(420px 240px at 50% 0%,#3d1466,#0e0418);color:#fff}.a-purple .big span{color:#c084fc}
+.a-light{background:linear-gradient(160deg,#f4f1e8,#d9d2bd);color:#141310}.a-light .big{text-shadow:none}.a-light .big span{color:#c3121c}
+.thumb .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px}
+.thumb .meta b{font-family:var(--sans);font-size:.8rem;letter-spacing:.1em}
+.thumb .meta small{display:block;color:var(--muted);font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:28px}
+/* ---- Banner / steps / FAQ ---- */
+.banner{text-align:center;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.04));border:1px solid var(--gold);border-radius:28px;padding:56px 26px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center}
 .step{padding:28px 18px;border-top:1px solid var(--gold)}
 .step b{display:block;font-size:2rem;color:var(--gold2);margin-bottom:8px;font-weight:500}
 .step p{color:var(--muted)}
-.banner{text-align:center;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.04));border:1px solid var(--gold);border-radius:28px;padding:56px 26px}
-footer{border-top:1px solid var(--line);padding:38px 0;text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:.85rem}
-@media(max-width:640px){.links{display:none}.hero{padding:64px 0 52px}}
+.faq{max-width:820px;margin:auto}
+.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:20px 24px;margin-bottom:14px}
+.faq summary{cursor:pointer;font-size:1.12rem;color:var(--cream)}
+.faq summary::marker{color:var(--gold)}
+.faq p{color:var(--muted);margin-top:12px}
+/* ---- Menu bar 5: footer menu ---- */
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#0a0906}
+.footgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:40px}
+footer h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+footer .col a{display:block;color:var(--muted);padding:5px 0;font-size:.96rem}
+footer .col a:hover{color:var(--gold2)}
+footer .about{color:var(--muted);max-width:340px;margin-top:14px;font-size:.96rem}
+.copy{border-top:1px solid var(--line);padding-top:24px;text-align:center;color:var(--muted);font-family:var(--sans);font-size:.82rem}
+@media(max-width:980px){.menu,.navcta{display:none}.burger{display:block}.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero{padding:60px 0 48px}section{padding:56px 0;scroll-margin-top:104px}.topbar .hide-s{display:none}.footgrid{grid-template-columns:1fr}.stat{min-width:132px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="logo" href="#">ZACKS<span>.</span> STUDIO</a>
-<div class="links"><a href="#services">Services</a><a href="#ebook">Ebook</a><a href="#process">Process</a><a href="#order">Order</a></div>
-<a class="btn" href="#order">Start a Project</a>
-</nav></div></header>
 
-<main>
+<!-- Menu bar 1 · Top utility bar -->
+<div class="topbar"><div class="wrap">
+<span>Remote Studio <span class="dot">✦</span> Working Worldwide</span>
+<span class="hide-s">Shorts · Reels · Thumbnails · Posters</span>
+<a href="mailto:kdilip91321@gmail.com">kdilip91321@gmail.com</a>
+</div></div>
+
+<!-- Menu bar 2 · Main navigation -->
+<header><div class="wrap">
+<nav class="main" aria-label="Main menu">
+<a class="logo" href="#home">ZACKS<span>.</span> STUDIO</a>
+<div class="menu">
+<a href="#home" data-nav="home">Home</a>
+<div class="drop">
+<button type="button" aria-haspopup="true">Services ▾</button>
+<div class="sub">
+<a href="#editing">Shorts &amp; Reels Editing<small>Hooks, captions, kinetic text — ₹200–₹500</small></a>
+<a href="#thumbnails">YouTube Thumbnails<small>Big text, real face, made to earn the click</small></a>
+<a href="#promo">Local Shop Promo<small>Offer videos for shops — ₹500–₹2,000</small></a>
+<a href="#poster">Poster &amp; Social Design<small>Premium commercial posters — from $10</small></a>
+</div>
+</div>
+<a href="#styles" data-nav="styles">Styles</a>
+<a href="#pricing" data-nav="pricing">Pricing</a>
+<a href="#ebook" data-nav="ebook">Ebook</a>
+<a href="#process" data-nav="process">Process</a>
+<a href="#faq" data-nav="faq">FAQ</a>
+</div>
+<a class="btn small navcta" href="#order">Start a Project</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</nav>
+<!-- Menu bar 3 · Mobile drawer -->
+<div class="drawer" id="drawer">
+<a href="#home">Home</a>
+<a href="#services">Services <small>— editing, thumbnails, posters</small></a>
+<a href="#styles">Thumbnail Styles</a>
+<a href="#pricing">Pricing &amp; Packs</a>
+<a href="#ebook">Trading Ebook — ₹149</a>
+<a href="#process">How It Works</a>
+<a href="#faq">FAQ</a>
+<a href="#order">Start a Project →</a>
+</div>
+</div></header>
+
+<main id="home">
 <div class="wrap hero">
 <p class="eyebrow">Video Editing · Thumbnails · Design</p>
 <h1>Create. Edit. <em>Grow.</em></h1>
 <p class="sub">Premium short-form video editing, scroll-stopping YouTube thumbnails and bold poster design for creators and local brands — crafted to make every upload impossible to ignore.</p>
 <div class="cta">
 <a class="btn" href="mailto:kdilip91321@gmail.com?subject=New%20Project%20—%20ZACKS.%20STUDIO&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20to%20order%3A%0AName%3A%0AService%3A%0ADetails%3A%0A">Order by Email</a>
-<a class="btn ghost" href="#services">View Services</a>
+<a class="btn ghost" href="#styles">See Thumbnail Styles</a>
 </div>
 <div class="stats">
 <div class="stat"><b>9:16</b><small>Shorts &amp; Reels</small></div>
@@ -82,14 +192,59 @@ footer{border-top:1px solid var(--line);padding:38px 0;text-align:center;color:v
 </div>
 </div>
 
+<div class="marquee" aria-hidden="true"><div>Shorts Editing ✦ YouTube Thumbnails ✦ Poster Design ✦ Promo Videos ✦ Script Hooks ✦ Trading Ebook ✦ Shorts Editing ✦ YouTube Thumbnails ✦ Poster Design ✦ Promo Videos ✦ Script Hooks ✦ Trading Ebook ✦&nbsp;</div></div>
+
 <section id="services"><div class="wrap">
-<h2>Services</h2>
-<p class="lead">One studio for your complete content package — script hook, edit, thumbnail and cover, all in one consistent premium style.</p>
+<p class="eyebrow">What We Do</p>
+<h2>One Studio. <em>Every Format.</em></h2>
+<p class="lead">A complete content package — script hook, edit, thumbnail and cover — all in one consistent premium style.</p>
 <div class="grid">
-<article class="card"><p class="num">01</p><h3>Shorts &amp; Reels Editing</h3><p>Strong opening hooks, clean cuts, captions, kinetic text, music and sound effects for vertical video.</p><p class="price">₹200–₹500 <small>per video</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Shorts%20%2F%20Reels%20Editing&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20Shorts%20%2F%20Reels%20editing.%0AName%3A%0AVideo%20details%3A%0A">Order Editing</a></article>
-<article class="card"><p class="num">02</p><h3>YouTube Thumbnails</h3><p>Bold, high-contrast thumbnails with big readable text and expressive composition, designed to earn the click.</p><p class="price">Custom <small>quote by email</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20YouTube%20Thumbnail&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20YouTube%20thumbnail.%0AName%3A%0AVideo%20title%3A%0AStyle%3A%0A">Order Thumbnail</a></article>
-<article class="card"><p class="num">03</p><h3>Local Shop Promo Video</h3><p>Eye-catching promo videos and offers for local shops and small brands, ready for Reels and WhatsApp sharing.</p><p class="price">₹500–₹2,000 <small>per video</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Promo%20Video&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20promo%20video.%0AName%3A%0ABusiness%3A%0AOffer%3A%0A">Order Promo</a></article>
-<article class="card"><p class="num">04</p><h3>Poster &amp; Social Design</h3><p>Premium commercial-style posters and social media ads with one strong hero visual and clear call to action.</p><p class="price">From $10 <small>per design</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Poster%20Design&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20poster%20design.%0AName%3A%0ADetails%3A%0A">Order Poster</a></article>
+<article class="card" id="editing"><p class="num">01 · EDITING</p><h3>Shorts &amp; Reels Editing</h3><p>Vertical videos built to hold attention from the first second to the last frame.</p><ul><li>Strong opening hooks</li><li>Clean cuts &amp; captions</li><li>Kinetic text, music &amp; sound effects</li></ul><p class="price">₹200–₹500 <small>per video</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Shorts%20%2F%20Reels%20Editing&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20Shorts%20%2F%20Reels%20editing.%0AName%3A%0AVideo%20details%3A%0A">Order Editing</a></article>
+<article class="card" id="thumbnails"><p class="num">02 · THUMBNAILS</p><h3>YouTube Thumbnails</h3><p>Big text behind, a real expressive face in front, one clear prop — the big-creator formula.</p><ul><li>1280×720, ready to upload</li><li>Readable even on a small phone</li><li>Every design genuinely different</li></ul><p class="price">Custom <small>quote by email</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20YouTube%20Thumbnail&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20YouTube%20thumbnail.%0AName%3A%0AVideo%20title%3A%0AStyle%3A%0A">Order Thumbnail</a></article>
+<article class="card" id="promo"><p class="num">03 · PROMO</p><h3>Local Shop Promo Video</h3><p>Eye-catching offer videos for local shops and small brands, ready to share anywhere.</p><ul><li>Offer-first, bold typography</li><li>Reels &amp; WhatsApp ready</li><li>Fast, personal delivery</li></ul><p class="price">₹500–₹2,000 <small>per video</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Promo%20Video&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20promo%20video.%0AName%3A%0ABusiness%3A%0AOffer%3A%0A">Order Promo</a></article>
+<article class="card" id="poster"><p class="num">04 · DESIGN</p><h3>Poster &amp; Social Design</h3><p>Premium commercial-style posters and social media ads with one strong hero visual.</p><ul><li>One hero, huge bold type</li><li>Vibrant, high-contrast colour</li><li>Clear call to action</li></ul><p class="price">From $10 <small>per design</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Poster%20Design&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20a%20poster%20design.%0AName%3A%0ADetails%3A%0A">Order Poster</a></article>
+</div>
+</div></section>
+
+<section id="styles"><div class="wrap">
+<p class="eyebrow">Thumbnail Style Gallery</p>
+<h2>Big Text Behind. <em>Real Face in Front.</em></h2>
+<p class="lead">Original style concepts in the big-creator formula. Pick a category, choose a style code, and order that exact look for your video.</p>
+<!-- Menu bar 4 · Category filter menu -->
+<div class="filterbar" role="tablist" aria-label="Thumbnail categories">
+<button type="button" class="on" data-filter="all">All Styles</button>
+<button type="button" data-filter="money">Money</button>
+<button type="button" data-filter="gaming">Gaming</button>
+<button type="button" data-filter="facts">Facts</button>
+<button type="button" data-filter="horror">Horror</button>
+<button type="button" data-filter="fitness">Fitness</button>
+<button type="button" data-filter="business">Business</button>
+</div>
+<div class="thumbs" id="thumbGrid">
+<article class="thumb" data-cat="money"><div class="art a-red"><span class="tag">Money</span><p class="big">I Lost<span>Money</span></p><span class="prop">₹ Chart ↓</span></div><div class="meta"><div><b>ZT-01</b><small>Shock · Red</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-01&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-01.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="money"><div class="art a-green"><span class="tag">Money</span><p class="big">200K<span>Views</span></p><span class="prop">Graph ↑ 43%</span></div><div class="meta"><div><b>ZT-02</b><small>Growth · Green</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-02&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-02.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="facts"><div class="art a-light"><span class="tag">Facts</span><p class="big">Control<span>Your Mind</span></p><span class="prop">Brain Prop</span></div><div class="meta"><div><b>ZT-03</b><small>Clean · Light</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-03&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-03.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="business"><div class="art a-gold"><span class="tag">Business</span><p class="big">Take<span>Risks</span></p><span class="prop">Like the 1%</span></div><div class="meta"><div><b>ZT-04</b><small>Premium · Gold</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-04&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-04.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="gaming"><div class="art a-purple"><span class="tag">Gaming</span><p class="big">Final<span>Boss!</span></p><span class="prop">Level 100</span></div><div class="meta"><div><b>ZT-05</b><small>Neon · Purple</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-05&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-05.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="horror"><div class="art a-red"><span class="tag">Horror</span><p class="big">Do Not<span>Enter</span></p><span class="prop">3:00 AM</span></div><div class="meta"><div><b>ZT-06</b><small>Dark · Red</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-06&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-06.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="fitness"><div class="art a-green"><span class="tag">Fitness</span><p class="big">30-Day<span>Challenge</span></p><span class="prop">Day 1 → 30</span></div><div class="meta"><div><b>ZT-07</b><small>Energy · Green</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-07&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-07.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="facts"><div class="art a-blue"><span class="tag">Facts</span><p class="big">Education<span>Trap</span></p><span class="prop">The Truth</span></div><div class="meta"><div><b>ZT-08</b><small>Documentary · Blue</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-08&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-08.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="business"><div class="art a-blue"><span class="tag">Business</span><p class="big">Story<span>To $1M</span></p><span class="prop">Data · Identity</span></div><div class="meta"><div><b>ZT-09</b><small>Diagram · Blue</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-09&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-09.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="gaming"><div class="art a-blue"><span class="tag">Gaming</span><p class="big">100,000<span>Followers</span></p><span class="prop">Giveaway</span></div><div class="meta"><div><b>ZT-10</b><small>Milestone · Blue</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-10&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-10.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="fitness"><div class="art a-light"><span class="tag">Fitness</span><p class="big">Stay<span>Consistent</span></p><span class="prop">No Excuses</span></div><div class="meta"><div><b>ZT-11</b><small>Clean · Light</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-11&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-11.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+<article class="thumb" data-cat="horror"><div class="art a-purple"><span class="tag">Horror</span><p class="big">He<span>Knows</span></p><span class="prop">Entire Story</span></div><div class="meta"><div><b>ZT-12</b><small>Cinematic · Purple</small></div><a class="btn small" href="mailto:kdilip91321@gmail.com?subject=Order%20Thumbnail%20Style%20ZT-12&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20thumbnail%20style%20ZT-12.%0AName%3A%0AVideo%20title%3A%0A">Order Style</a></div></article>
+</div>
+<p class="note">Style concepts shown above. Your final thumbnail is designed fresh with your face, your title and your colours — never a copy of another creator.</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<p class="eyebrow">Pricing &amp; Packs</p>
+<h2>Simple Prices. <em>Serious Work.</em></h2>
+<p class="lead">Start with one video, or take a pack and keep every upload in the same premium style.</p>
+<div class="grid">
+<article class="card"><span class="badge">Start Here</span><h3>Single Short Edit</h3><p>One vertical video with hook, captions, kinetic text, music and sound effects.</p><p class="price">₹200–₹500 <small>per video</small></p><a class="btn ghost" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Single%20Short%20Edit&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20one%20Short%20edit.%0AName%3A%0ADetails%3A%0A">Order One Edit</a></article>
+<article class="card featured"><span class="badge">Most Popular</span><h3>Creator Growth Pack</h3><p>The complete package for creators who upload every week.</p><ul><li>Shorts / Reels editing</li><li>Matching YouTube thumbnails</li><li>Script hooks for every video</li><li>One consistent premium style</li></ul><p class="price">Custom <small>monthly quote</small></p><a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Creator%20Growth%20Pack&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20the%20Creator%20Growth%20Pack.%0AName%3A%0AChannel%3A%0AVideos%20per%20month%3A%0A">Get My Quote</a></article>
+<article class="card"><span class="badge">For Shops</span><h3>Shop Launch Pack</h3><p>Everything a local shop needs to look premium online.</p><ul><li>Promo video for your offer</li><li>Poster &amp; social designs</li><li>Reels-ready vertical cuts</li></ul><p class="price">₹500–₹2,000 <small>per promo</small></p><a class="btn ghost" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Shop%20Launch%20Pack&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20the%20Shop%20Launch%20Pack.%0AName%3A%0ABusiness%3A%0AOffer%3A%0A">Order Shop Pack</a></article>
 </div>
 </div></section>
 
@@ -97,11 +252,13 @@ footer{border-top:1px solid var(--line);padding:38px 0;text-align:center;color:v
 <p class="eyebrow">Digital Ebook</p>
 <h2>Trading for Beginners in India</h2>
 <p class="lead">Start smart with just ₹1,000. Beginner guides, a master checklist, glossary and FAQs — everything in one place for only ₹149. Education only; no tips and no return promises.</p>
-<a class="btn" href="mailto:kdilip91321@gmail.com?subject=Order%20—%20Trading%20Ebook%20%E2%82%B9149&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20to%20buy%20the%20ebook%20Trading%20for%20Beginners%20in%20India%20for%20%E2%82%B9149.%0AName%3A%0A">Order the Ebook — ₹149</a>
+<a class="btn" href="mailto:kdilip91321@gmail.com?subject=Ebook%20Enquiry%20—%20Trading%20for%20Beginners%20%E2%82%B9149&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AI%20want%20the%20ebook%20Trading%20for%20Beginners%20in%20India%20for%20%E2%82%B9149.%0AName%3A%0A">Enquire About the Ebook — ₹149</a>
+<p class="note">Online payment link is being set up. Email us and we will tell you the moment buying opens.</p>
 </div></div></section>
 
 <section id="process"><div class="wrap">
-<h2>How It Works</h2>
+<p class="eyebrow">How It Works</p>
+<h2>From Brief to <em>Published.</em></h2>
 <p class="lead">Simple, direct and personal — no complicated forms.</p>
 <div class="steps">
 <div class="step"><b>1</b><h3>Email Your Brief</h3><p>Tell us the service, your idea and your deadline.</p></div>
@@ -111,17 +268,67 @@ footer{border-top:1px solid var(--line);padding:38px 0;text-align:center;color:v
 </div>
 </div></section>
 
+<section id="faq"><div class="wrap">
+<p class="eyebrow">Questions</p>
+<h2>Frequently Asked <em>Questions</em></h2>
+<p class="lead">Everything you need to know before your first order.</p>
+<div class="faq">
+<details><summary>How do I place an order?</summary><p>Send one email to kdilip91321@gmail.com with your name, the service you want and your idea. Every order button on this page opens a ready-to-send email for you.</p></details>
+<details><summary>What does a Short or Reel edit cost?</summary><p>Shorts and Reels editing is ₹200–₹500 per video, depending on length and complexity. You always receive a clear quote before work begins.</p></details>
+<details><summary>Can you match a thumbnail style I like?</summary><p>Yes — send a reference and we will build in that style system: big text, a real expressive face, one clear prop. Your design is always original, with your face and your title, never a copy of another creator.</p></details>
+<details><summary>Do you work with clients outside India?</summary><p>Yes. The studio works fully remotely, and poster design starts from $10 for international clients.</p></details>
+<details><summary>How do I buy the trading ebook?</summary><p>The ebook is ₹149. The online payment link is being set up, so for now email us to enquire and we will inform you as soon as buying opens. The ebook is education only — no tips and no return promises.</p></details>
+<details><summary>What if I want changes after delivery?</summary><p>Review the result and tell us what to adjust. Revisions are part of the process, so the final file matches your channel or brand.</p></details>
+</div>
+</div></section>
+
 <section id="order"><div class="wrap"><div class="banner">
-<h2>Ready to Make Something Unforgettable?</h2>
+<p class="eyebrow">Start Today</p>
+<h2>Ready to Make Something <em>Unforgettable?</em></h2>
 <p class="lead">Send one email with your name, the service you want and your idea. Replies are personal — straight from the studio.</p>
 <a class="btn" href="mailto:kdilip91321@gmail.com?subject=New%20Order%20—%20ZACKS.%20STUDIO&body=Hello%20ZACKS.%20STUDIO%2C%0A%0AName%3A%0AService%3A%0ADetails%3A%0ADeadline%3A%0A">kdilip91321@gmail.com</a>
 </div></div></section>
 </main>
 
+<!-- Menu bar 5 · Footer menu -->
 <footer><div class="wrap">
-<p class="logo" style="margin-bottom:10px">ZACKS<span>.</span> STUDIO</p>
-<p>Video Editing · YouTube Thumbnails · Poster Design · Trading Ebook</p>
-<p style="margin-top:8px">© 2026 ZACKS. STUDIO. All rights reserved.</p>
+<div class="footgrid">
+<div>
+<p class="logo">ZACKS<span>.</span> STUDIO</p>
+<p class="about">Premium video editing, YouTube thumbnails and poster design for creators and local brands — remote, personal and made to earn the click.</p>
+</div>
+<div class="col"><h4>Menu</h4>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#styles">Thumbnail Styles</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+</div>
+<div class="col"><h4>Services</h4>
+<a href="#editing">Shorts &amp; Reels Editing</a><a href="#thumbnails">YouTube Thumbnails</a><a href="#promo">Shop Promo Video</a><a href="#poster">Poster Design</a><a href="#ebook">Trading Ebook</a>
+</div>
+<div class="col"><h4>Order</h4>
+<a href="mailto:kdilip91321@gmail.com?subject=New%20Order%20—%20ZACKS.%20STUDIO">Email the Studio</a>
+<a href="#process">How It Works</a><a href="#order">Start a Project</a>
+</div>
+</div>
+<p class="copy">© 2026 ZACKS. STUDIO · Video Editing · YouTube Thumbnails · Poster Design · Trading Ebook · All rights reserved.</p>
 </div></footer>
+
+<script>
+// Mobile drawer menu
+var burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+burger.addEventListener('click',function(){var open=drawer.classList.toggle('open');burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');});
+drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){drawer.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
+// Thumbnail category filter menu
+var buttons=document.querySelectorAll('.filterbar button'),cards=document.querySelectorAll('#thumbGrid .thumb');
+buttons.forEach(function(btn){btn.addEventListener('click',function(){
+buttons.forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+var f=btn.getAttribute('data-filter');
+cards.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.getAttribute('data-cat')!==f);});
+});});
+// Active menu highlight while scrolling
+var navLinks=document.querySelectorAll('.menu a[data-nav]');
+var seen=new IntersectionObserver(function(entries){entries.forEach(function(e){
+if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===e.target.id);});}
+});},{rootMargin:'-38% 0px -55% 0px'});
+['home','styles','pricing','ebook','process','faq'].forEach(function(id){var el=document.getElementById(id);if(el)seen.observe(el);});
+</script>
 </body>
 </html>
