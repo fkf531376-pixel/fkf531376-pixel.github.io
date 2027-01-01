@@ -242,9 +242,31 @@ footer .about{max-width:400px;margin-top:var(--space-2)}
   html{scroll-behavior:auto}.marquee div{animation:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Performance lite: low-end phone friendly */
+body::before{position:absolute}
+.sun{box-shadow:0 0 32px color-mix(in srgb,var(--cta-orange) 58%,transparent);will-change:transform}
+header{backdrop-filter:none;background:color-mix(in srgb,var(--deep-violet) 97%,transparent)}
+.glass-card{backdrop-filter:none;will-change:auto;box-shadow:0 24px 32px rgba(10,4,32,.34)}
+.glass-chip,.stat,.system-card,.card,.filterbar button,.step,.faq details{backdrop-filter:none}
+.system-card,.card,.thumb,.step,.faq details{box-shadow:0 8px 24px color-mix(in srgb,var(--deep-violet) 10%,transparent)}
+.btn{box-shadow:0 8px 24px color-mix(in srgb,var(--cta-orange) 30%,transparent)}
+section{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.marquee div{animation-duration:42s;will-change:transform}
+@media(hover:none){
+  .btn:hover,.card:hover,.thumb:hover,.filterbar button:hover{transform:none}
+}
+@media(max-width:760px){
+  body::before{display:none}
+  .sun{box-shadow:none;opacity:.72}
+  .moon{box-shadow:none}
+  .glass-card{box-shadow:0 16px 24px rgba(10,4,32,.3)}
+  .glass-fallback::before,.glass-fallback::after{box-shadow:none}
+  .btn,.card,.thumb{box-shadow:0 8px 16px color-mix(in srgb,var(--deep-violet) 12%,transparent)}
+}
 </style>
 </head>
-<body data-design-system="dusk-sky-deep-violet-orange">
+<body data-design-system="dusk-sky-deep-violet-orange" data-performance="lite-v2">
 <div class="sun" id="sun" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -510,13 +532,13 @@ document.querySelectorAll('button,.btn').forEach(function(el){
 /* Glass-card tilt follows the cursor / touch pointer */
 var heroShell=document.getElementById('heroShell'),glassCard=document.getElementById('glassCard');
 var targetRX=0,targetRY=0,currentRX=0,currentRY=0;
-if(heroShell&&glassCard&&!reduced){
+if(heroShell&&glassCard&&!reduced&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
   heroShell.addEventListener('pointermove',function(event){
     var r=heroShell.getBoundingClientRect();
     var x=(event.clientX-r.left)/r.width-.5;
     var y=(event.clientY-r.top)/r.height-.5;
     targetRY=x*14;targetRX=-y*10;
-  });
+  },{passive:true});
   heroShell.addEventListener('pointerleave',function(){targetRX=0;targetRY=0;});
 }
 /* Three.js 3D glass hero */
@@ -524,15 +546,15 @@ var threeState=null;
 function initThree(){
   if(!window.THREE||!glassCard)return;
   try{
-    var renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    var isSmall=window.innerWidth<760;var renderer=new THREE.WebGLRenderer({alpha:true,antialias:!isSmall,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isSmall?1:1.5));
     glassCard.insertBefore(renderer.domElement,glassCard.firstChild);
     var scene=new THREE.Scene();
     var camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,0,8);
     var group=new THREE.Group();scene.add(group);
     var glass=new THREE.Mesh(
       new THREE.BoxGeometry(3.5,2.25,.22),
-      new THREE.MeshPhysicalMaterial({color:0x9fc7e8,transparent:true,opacity:.3,roughness:.12,metalness:.08,clearcoat:1,clearcoatRoughness:.12})
+      new THREE.MeshStandardMaterial({color:0x9fc7e8,transparent:true,opacity:.3,roughness:.18,metalness:.08})
     );
     glass.position.set(0,.42,0);group.add(glass);
     var edges=new THREE.LineSegments(
@@ -541,27 +563,26 @@ function initThree(){
     );
     edges.position.copy(glass.position);group.add(edges);
     var ring=new THREE.Mesh(
-      new THREE.TorusGeometry(1.72,.045,16,120),
+      new THREE.TorusGeometry(1.72,.045,10,72),
       new THREE.MeshStandardMaterial({color:0xff7a1a,roughness:.25,metalness:.35})
     );
     ring.position.set(0,.42,-.18);ring.rotation.x=.42;group.add(ring);
     var knot=new THREE.Mesh(
-      new THREE.TorusKnotGeometry(.62,.18,140,18),
+      new THREE.TorusKnotGeometry(.62,.18,72,12),
       new THREE.MeshStandardMaterial({color:0x2b1454,roughness:.22,metalness:.28})
     );
     knot.position.set(0,.42,.42);group.add(knot);
     [[-1.85,1.35,.25,0xff7a1a,.17],[1.9,1.15,.1,0x9fc7e8,.13],[-1.65,-.72,.3,0x9fc7e8,.11],[1.75,-.58,.35,0xff7a1a,.15]].forEach(function(s){
-      var sphere=new THREE.Mesh(new THREE.SphereGeometry(s[4],32,32),new THREE.MeshStandardMaterial({color:s[3],roughness:.2,metalness:.25}));
+      var sphere=new THREE.Mesh(new THREE.SphereGeometry(s[4],18,18),new THREE.MeshStandardMaterial({color:s[3],roughness:.2,metalness:.25}));
       sphere.position.set(s[0],s[1],s[2]);group.add(sphere);
     });
     var starGeometry=new THREE.BufferGeometry(),positions=[];
-    for(var i=0;i<260;i++){positions.push((Math.random()-.5)*8,(Math.random()-.5)*5.4,-1.4-Math.random()*1.6);}
+    for(var i=0;i<110;i++){positions.push((Math.random()-.5)*8,(Math.random()-.5)*5.4,-1.4-Math.random()*1.6);}
     starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     var stars=new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xf4f9ff,size:.035,transparent:true,opacity:.9}));
     scene.add(stars);
     scene.add(new THREE.AmbientLight(0x9fc7e8,.9));
     var orangeLight=new THREE.PointLight(0xff7a1a,2.2,12);orangeLight.position.set(3,2.4,4);scene.add(orangeLight);
-    var violetLight=new THREE.PointLight(0x7c5cff,1.7,12);violetLight.position.set(-3,-2,4);scene.add(violetLight);
     function resize(){
       var w=glassCard.clientWidth,h=glassCard.clientHeight;
       renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
@@ -575,8 +596,11 @@ function initThree(){
   }catch(error){threeState=null;}
 }
 initThree();
-var clockStart=performance.now();
+var clockStart=performance.now(),lastFrame=0;
 function animate(now){
+  if(!reduced)requestAnimationFrame(animate);
+  if(now-lastFrame<33||document.hidden||(threeState&&!threeState.visible))return;
+  lastFrame=now;
   var t=(now-clockStart)/1000;
   currentRX+=(targetRX-currentRX)*.07;
   currentRY+=(targetRY-currentRY)*.07;
@@ -589,23 +613,19 @@ function animate(now){
     threeState.ring.rotation.z=t*.28;threeState.stars.rotation.z=t*.018;
     threeState.renderer.render(threeState.scene,threeState.camera);
   }
-  if(!reduced)requestAnimationFrame(animate);
 }
 if(!reduced)requestAnimationFrame(animate);
 /* GSAP ScrollTrigger: cinematic night-to-day + reveals */
 if(window.gsap&&window.ScrollTrigger&&!reduced){
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
   gsap.timeline({scrollTrigger:{trigger:heroShell,start:'top top',end:'bottom top',scrub:1}})
     .to('#nightVeil',{opacity:.08,ease:'none'},0)
     .to('#moon',{y:-96,x:64,opacity:0,ease:'none'},0)
     .to('.hero-copy',{y:-32,ease:'none'},0)
     .to('#glassCard',{y:32,ease:'none'},0);
-  gsap.fromTo('#sun',{y:'56vh',x:0,opacity:.55},{y:'-12vh',x:'-8vw',opacity:1,ease:'none',
-    scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1}});
-  gsap.utils.toArray('.system-card,.card,.thumb,.step,.faq details,.banner').forEach(function(el){
-    gsap.from(el,{y:48,opacity:0,duration:.85,ease:'power3.out',immediateRender:false,
-      scrollTrigger:{trigger:el,start:'top 88%',once:true}});
-  });
+  gsap.fromTo('#sun',{y:'56vh',x:0,opacity:.55},{y:0,x:0,opacity:.9,ease:'none',
+    scrollTrigger:{trigger:heroShell,start:'top top',end:'bottom top',scrub:1}});
+  /* Per-card reveals removed for smooth scrolling on low-end phones. */
 }
 })();
 </script>
